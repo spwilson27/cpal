@@ -41,6 +41,11 @@ fn is_msvc() -> bool {
 }
 
 fn main() {
+    // asio-sys only works on Windows
+    if env::var("CARGO_CFG_TARGET_OS").unwrap_or_default() != "windows" {
+        return;
+    }
+
     // When building on docs.rs, skip the actual build and generate stub bindings
     if std::env::var("DOCS_RS").is_ok() {
         println!("cargo:warning=Building for docs.rs - generating stub bindings");

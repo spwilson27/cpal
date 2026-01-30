@@ -1,5 +1,6 @@
 extern crate asio_sys as sys;
 
+#[cfg(target_os = "windows")]
 fn main() {
     let asio = sys::Asio::new();
     for driver in asio.driver_names() {
@@ -14,4 +15,9 @@ fn main() {
             driver.sample_rate().expect("failed to get sample rate")
         );
     }
+}
+
+#[cfg(not(target_os = "windows"))]
+fn main() {
+    println!("This example is only available on Windows");
 }

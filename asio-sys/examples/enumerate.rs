@@ -32,6 +32,7 @@ pub struct Format {
     pub data_type: SampleFormat,
 }
 
+#[cfg(target_os = "windows")]
 fn main() {
     let asio = sys::Asio::new();
     for name in asio.driver_names() {
@@ -56,4 +57,9 @@ fn main() {
         println!("  Input {:?}", in_fmt);
         println!("  Output {:?}", out_fmt);
     }
+}
+
+#[cfg(not(target_os = "windows"))]
+fn main() {
+    println!("This example is only available on Windows");
 }
